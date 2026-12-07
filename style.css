@@ -1,0 +1,390 @@
+:root{--bg:#fbfbfd;--ink:#1d1d1f;--muted:#6e6e73;--card:#f5f5f7;--line:#d2d2d7;--teal:#004748;--ease:cubic-bezier(.16,1,.3,1);--h:3.25rem}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Outfit,"Hind Siliguri",-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.lock{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid #0071e3;outline-offset:3px}
+.wrap{width:min(1080px,calc(100% - 2.5rem));margin-inline:auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.05}
+h2{font-size:clamp(2.2rem,5.4vw,4rem);margin-bottom:1rem}
+.eyebrow{font-size:1rem;font-weight:500;color:var(--muted);margin-bottom:.6rem}
+.light{color:rgb(255 255 255/.7)}
+.muted{color:var(--muted);font-size:1.15rem;max-width:34rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+.center{justify-content:center}
+
+/* reveal */
+.js .rv{opacity:0;transform:translate3d(0,24px,0);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- Clear glass lens buttons (transparent, refractive, bubble-like) ---------- */
+.glass-wrap{position:relative;display:inline-flex;z-index:2}
+.glass-btn{--fg:255 255 255;--bw:1.4px;position:relative;isolation:isolate;display:inline-flex;border:0;padding:0;border-radius:999px;text-decoration:none;color:#fff;cursor:pointer;background:none;
+  box-shadow:0 .5em 1.6em -.4em rgb(40 90 110/.18),inset 0 0 0 1px rgb(255 255 255/.14);
+  transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.glass-btn:hover{transform:scale(1.045)}
+.glass-btn:active{transform:scale(.97);transition-duration:.15s}
+/* the lens: almost no tint, light blur, edge refraction on Chromium */
+.glass-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 140% at 30% 0%,rgb(255 255 255/.14),rgb(255 255 255/.03) 60%);
+  -webkit-backdrop-filter:blur(7px) saturate(1.5) brightness(1.06);backdrop-filter:blur(7px) saturate(1.5) brightness(1.06)}
+.lg-refract .glass-btn::before{-webkit-backdrop-filter:blur(.6px) var(--lens,brightness(1)) saturate(1.4) brightness(1.06);backdrop-filter:blur(.6px) var(--lens,brightness(1)) saturate(1.4) brightness(1.06)}
+/* thin bright rim, strongest top-left and bottom-right like a glass bubble */
+.glass-btn::after{content:"";position:absolute;inset:calc(var(--bw)/-2);padding:var(--bw);border-radius:999px;pointer-events:none;
+  background:conic-gradient(from var(--spin,0deg),rgb(var(--fg)/.3),rgb(var(--fg)/1) 9%,rgb(var(--fg)/.3) 24%,rgb(0 40 55/.3) 37%,rgb(var(--fg)/.22) 50%,rgb(var(--fg)/1) 59%,rgb(var(--fg)/.3) 74%,rgb(0 40 55/.3) 87%,rgb(var(--fg)/.3));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
+.glass-text{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:500;font-size:1rem;pointer-events:none;white-space:nowrap;
+  box-shadow:inset 1.5px 2px 3px rgb(255 255 255/.6),inset -1.5px -2px 3px rgb(255 255 255/.35),inset 0 0 16px rgb(255 255 255/.1)}
+.gl{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.4rem;text-shadow:0 0 14px rgb(0 0 0/.22)}
+/* soft top highlight and faint bottom bounce light */
+.glass-text::before{content:"";position:absolute;left:8%;right:8%;top:6%;height:42%;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgb(255 255 255/.34),rgb(255 255 255/0))}
+.glass-text::after{content:"";position:absolute;left:18%;right:18%;bottom:5%;height:26%;border-radius:999px;pointer-events:none;background:linear-gradient(0deg,rgb(255 255 255/.16),rgb(255 255 255/0))}
+.glass-shadow,.rip{display:none}
+.glass-btn.size-sm .gl{padding:.45rem 1rem;font-size:.85rem}
+.glass-btn.size-lg .gl{padding:1rem 1.8rem;font-size:1.05rem}
+.glass-btn.size-icon .gl{width:2.5rem;height:2.5rem;padding:0;justify-content:center;font-size:1.2rem}
+/* on light backgrounds */
+.glass-btn.on-light{--fg:70 105 120;color:#173642;box-shadow:0 .5em 1.4em -.5em rgb(40 90 110/.25),inset 0 0 0 1px rgb(255 255 255/.5)}
+.glass-btn.on-light::before{background:linear-gradient(180deg,rgb(255 255 255/.7),rgb(235 244 248/.5))}
+.glass-btn.on-light .gl{text-shadow:none}
+.glass-btn.on-light .glass-text{box-shadow:inset 1.5px 2px 3px rgb(255 255 255/.95),inset -1.5px -2px 3px rgb(160 195 210/.35)}
+.glass-btn[aria-pressed=true]{--fg:255 255 255;color:#fff}
+.glass-btn[aria-pressed=true]::before{background:linear-gradient(180deg,rgb(40 70 85/.92),rgb(23 54 66/.95));-webkit-backdrop-filter:none;backdrop-filter:none}
+.glass-btn[aria-pressed=true] .gl{text-shadow:none}
+.glass-btn[data-empty=true]{cursor:default}
+
+/* ---------- Glass panels: the same clear, bubble-like glass as .glass-btn, for surfaces that are not buttons ---------- */
+.glass{--hl:0;--gloss:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgb(255 255 255/calc(var(--hl)*.55)),transparent 55%);--fg:255 255 255;--bw:1.4px;transition:--hl .45s,transform .7s var(--ease);position:relative;isolation:isolate;border-radius:var(--gr,1.25rem);color:#fff;text-shadow:0 0 14px rgb(0 0 0/.22);
+  box-shadow:0 .5em 1.6em -.4em rgb(0 0 0/.28)}
+.glass.pill{--gr:999px}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:var(--gloss),linear-gradient(180deg,rgb(255 255 255/.18),rgb(255 255 255/0) 42%),radial-gradient(120% 140% at 30% 0%,rgb(255 255 255/.14),rgb(255 255 255/.03) 60%);
+  box-shadow:inset 1.5px 2px 3px rgb(255 255 255/.55),inset -1.5px -2px 3px rgb(255 255 255/.3),inset 0 0 16px rgb(255 255 255/.08);
+  -webkit-backdrop-filter:blur(7px) saturate(1.5) brightness(1.06);backdrop-filter:blur(7px) saturate(1.5) brightness(1.06)}
+.glass::after{content:"";position:absolute;inset:calc(var(--bw)/-2);padding:var(--bw);border-radius:inherit;pointer-events:none;
+  background:conic-gradient(from var(--spin,0deg),rgb(var(--fg)/.3),rgb(var(--fg)/1) 9%,rgb(var(--fg)/.3) 24%,rgb(0 40 55/.3) 37%,rgb(var(--fg)/.22) 50%,rgb(var(--fg)/1) 59%,rgb(var(--fg)/.3) 74%,rgb(0 40 55/.3) 87%,rgb(var(--fg)/.3));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
+/* light-background version (same as .glass-btn.on-light) */
+.glass.on-light{--fg:70 105 120;color:#173642;text-shadow:none;box-shadow:0 .5em 1.4em -.5em rgb(40 90 110/.25)}
+.glass.on-light::before{background:var(--gloss),linear-gradient(180deg,rgb(255 255 255/.75),rgb(235 244 248/.5));box-shadow:inset 1.5px 2px 3px rgb(255 255 255/.95),inset -1.5px -2px 3px rgb(160 195 210/.35)}
+/* smoked glass: stays readable over any section */
+.glass.smoke::before{background:var(--gloss),linear-gradient(180deg,rgb(255 255 255/.16),rgb(255 255 255/0) 38%),rgb(12 30 34/.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
+.gl svg{width:1.15rem;height:1.15rem;display:block}
+
+/* loader */
+.site-loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .6s;
+  background:radial-gradient(55% 60% at 22% 28%,rgb(40 170 160/.75),transparent 70%),radial-gradient(50% 55% at 80% 75%,rgb(215 175 100/.55),transparent 70%),#06282a;background-size:140% 140%;animation:loaderdrift 6s ease-in-out infinite alternate}
+@keyframes loaderdrift{to{background-position:100% 100%}}
+.site-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.site-loader-core{--gr:50%;position:relative;width:6.2rem;height:6.2rem;display:grid;place-items:center}
+.site-loader-logo{width:3.6rem;height:3.6rem;border-radius:50%;object-fit:cover}
+.site-loader-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgb(255 255 255/.18);border-top-color:#fff;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* header */
+.site-header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;background:rgb(255 255 255/.04);-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);border-bottom:1px solid rgb(255 255 255/.22);box-shadow:inset 0 1px 0 rgb(255 255 255/.25);transition:transform .5s var(--ease);will-change:transform}
+.site-header.hide{transform:translateY(-100%)}
+.header-row{height:var(--h);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.logo{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.wordmark{font-weight:600;font-size:1.05rem;letter-spacing:-.01em;color:inherit}
+.desk-nav{display:none;align-items:center;gap:1.8rem}
+.desk-nav>a{text-decoration:none;font-size:.82rem;color:inherit;opacity:.82;transition:opacity .25s}
+.desk-nav>a:hover{opacity:1}
+.menu-btn{display:inline-flex}
+.mobile-nav[hidden]{display:none}
+@media(min-width:900px){.desk-nav{display:flex}.menu-btn,.mobile-nav{display:none!important}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:34rem;color:#fff;overflow:hidden;background:#16181b}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate3d(0,calc(var(--p,0)*1px),0) scale(1.06);will-change:transform;animation:settle 2.4s var(--ease) both}
+@keyframes settle{from{transform:scale(1.18)}}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(0 0 0/.5),rgb(0 0 0/.12) 45%,rgb(0 0 0/.6))}
+.hero-copy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--h) 1.25rem 0;opacity:var(--o,1)}
+.hero h1{font-size:clamp(3rem,10vw,6.5rem);letter-spacing:-.045em}
+.lede{max-width:30rem;margin:1.2rem auto 1.8rem;font-size:clamp(1.05rem,2vw,1.35rem);color:rgb(255 255 255/.85)}
+.hero-pill{display:inline-flex;padding:.45rem 1.15rem;font-size:.9rem;font-weight:500;margin-bottom:1.3rem}
+.scroll-hint{position:absolute;bottom:1.6rem;left:50%;translate:-50% 0;z-index:2}
+.scroll-hint .gl{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+
+/* stream: desktop = a rail of square slabs that scrubs sideways, the centre one faces you; phones use the two lanes below */
+.stream-pin{height:320vh;height:320svh;background:#04100f}
+.stream-stage{--S:min(52svh,34vw);position:sticky;top:0;height:100svh;overflow:hidden;
+  background:radial-gradient(52% 58% at 50% 46%,rgb(0 112 108/.32),transparent 72%),radial-gradient(40% 45% at 92% 100%,rgb(214 178 110/.14),transparent 70%),#04100f}
+.stream-stage::after{content:"";position:absolute;left:50%;top:calc(46% + var(--S)/2);width:calc(var(--S)*2.2);height:calc(var(--S)*.3);translate:-50% 0;pointer-events:none;background:radial-gradient(closest-side,rgb(214 178 110/.2),transparent);filter:blur(18px)}
+.rail{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 44%}
+.slab,.card{position:relative;overflow:hidden;background:#0b1c1c;border-radius:1.6rem}
+.slab{position:absolute;left:50%;top:46%;width:var(--S);aspect-ratio:1/1;will-change:transform,opacity;backface-visibility:hidden}
+.slab img,.card img{width:100%;height:100%;object-fit:cover}
+.dim{position:absolute;inset:0;z-index:1;background:#02100f;opacity:var(--dim,0);pointer-events:none}
+/* thin glass rim + soft sheen on every card */
+.slab::before,.card::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;pointer-events:none;background:linear-gradient(135deg,rgb(255 255 255/.22),rgb(255 255 255/0) 38%);box-shadow:inset 1.5px 2px 3px rgb(255 255 255/.5),inset -1.5px -2px 3px rgb(255 255 255/.25)}
+.slab::after,.card::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2;padding:1.4px;pointer-events:none;
+  background:conic-gradient(rgb(255 255 255/.3),rgb(255 255 255/1) 9%,rgb(255 255 255/.3) 24%,rgb(0 40 55/.3) 37%,rgb(255 255 255/.22) 50%,rgb(255 255 255/1) 59%,rgb(255 255 255/.3) 74%,rgb(0 40 55/.3) 87%,rgb(255 255 255/.3));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
+.chip{position:absolute;left:.9rem;bottom:.9rem;z-index:3;padding:.4rem 1rem;border-radius:999px;font-size:.9rem;font-weight:500;color:#fff;background:rgb(10 30 32/.45);box-shadow:inset 1.5px 2px 3px rgb(255 255 255/.4),inset -1px -1px 2px rgb(255 255 255/.15);text-shadow:0 0 12px rgb(0 0 0/.3)}
+.rail-name{position:absolute;left:50%;top:calc(46% + var(--S)/2 + 1.1rem);translate:-50% 0;z-index:3;color:rgb(255 255 255/.92);font-size:clamp(1.1rem,1.6vw,1.5rem);font-weight:500;letter-spacing:-.02em;white-space:nowrap;text-align:center}
+.stream-caption{position:absolute;inset:auto 0 1.6rem;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;color:#fff;padding:0 max(1.25rem,calc((100vw - 1080px)/2))}
+.cap-card{padding:1rem 1.9rem 1.15rem;--gr:1.7rem}
+.cap-card .eyebrow{margin-bottom:.15rem;font-size:.9rem}
+.cap-card p:last-child{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:600;letter-spacing:-.03em}
+.rail-meta{width:min(26rem,40vw)}
+.rail-index{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem;color:rgb(255 255 255/.42)}
+.rail-index span{padding-bottom:.55rem;transition:color .4s}
+.rail-index .on{color:#fff}
+.rail-bar{position:relative;height:2px;border-radius:2px;background:rgb(255 255 255/.16);overflow:hidden}
+.rail-bar::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#d6b26e,#f1dcae);transform:scaleX(var(--p,0));transform-origin:left}
+
+/* sections */
+.block{padding:clamp(5rem,12vw,9rem) 0;content-visibility:auto;contain-intrinsic-size:auto 700px}
+/* The yard: cool pearl with two slow teal and gold light pools drifting behind the content */
+.about,.products{position:relative;overflow:hidden;isolation:isolate}
+.about::before,.products::before{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;will-change:transform;animation:pools 26s ease-in-out infinite alternate}
+.about{background:linear-gradient(180deg,#f3f6f6,#e9efee)}
+.about::before{background:radial-gradient(38% 38% at 22% 30%,rgb(70 185 172/.26),transparent 70%),radial-gradient(34% 36% at 78% 70%,rgb(214 178 110/.30),transparent 70%),radial-gradient(28% 30% at 70% 18%,rgb(255 255 255/.9),transparent 70%)}
+/* What we keep: pale champagne-gold stone, with warm gold and white light slowly drifting */
+.products{background:linear-gradient(180deg,#f8f2e2,#f0e5c9)}
+.products::before{background:radial-gradient(36% 40% at 16% 26%,rgb(226 186 96/.42),transparent 70%),radial-gradient(34% 38% at 84% 74%,rgb(240 210 130/.46),transparent 70%),radial-gradient(30% 30% at 62% 10%,rgb(255 255 255/.95),transparent 70%),radial-gradient(26% 28% at 40% 92%,rgb(190 150 70/.2),transparent 70%);animation-duration:24s}
+@keyframes pools{0%{transform:translate3d(-4%,-3%,0) rotate(0deg) scale(1)}50%{transform:translate3d(5%,3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(-2%,5%,0) rotate(-6deg) scale(1.02)}}
+.about-grid{display:grid;gap:1.5rem}
+@media(min-width:800px){.about-grid{grid-template-columns:1.2fr .8fr;align-items:end;gap:4rem}}
+.about-photos,.product-grid,.gallery-grid{display:grid;gap:.9rem;margin-top:3rem}
+.about-photos{grid-template-columns:1fr}
+@media(min-width:700px){.about-photos{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.product-grid{grid-template-columns:repeat(4,1fr)}}
+.about-photos div,.product-card .ph,.shot{overflow:hidden;background:#e8e8ed}
+.about-photos div{position:relative;border-radius:1.5rem;aspect-ratio:1/1}
+.about-photos img{position:absolute;inset:0}
+.about-photos .tag{position:absolute;left:.8rem;bottom:.8rem;padding:.35rem .95rem;font-size:.85rem;font-weight:500}
+.about-photos img,.product-card img,.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.about-photos div:hover img,.product-card:hover img,.shot:hover img{transform:scale(1.05)}
+.product-card{position:relative;display:block;width:100%;aspect-ratio:1/1;background:var(--card);border:0;border-radius:1.75rem;overflow:hidden;text-align:left;padding:0;color:#fff;transition:transform .6s var(--ease)}
+@media(min-width:1000px){.product-card .body{padding:.8rem .95rem .9rem}.product-card h3{font-size:1.25rem}.product-card p{font-size:.84rem}}
+.product-card:hover{transform:translateY(-4px)}
+.product-card .ph{position:absolute;inset:0;height:auto}
+.product-card .ph::after{content:"";position:absolute;inset:auto 0 0;height:60%;pointer-events:none;background:linear-gradient(0deg,rgb(0 0 0/.5),rgb(0 0 0/0))}
+.product-card .body{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;padding:1rem 1.15rem 1.1rem;--gr:1.3rem}
+.product-card h3{font-size:1.45rem;letter-spacing:-.03em}
+.product-card p{margin-top:.3rem;color:rgb(255 255 255/.88);font-size:.92rem;line-height:1.35}
+.gallery-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem;align-items:end}
+/* sliding filter: one pill, a glass highlight glides between the choices */
+.seg{position:relative;display:inline-flex;max-width:100%;padding:4px;border-radius:999px;background:linear-gradient(90deg,rgb(0 71 72/.14),rgb(0 71 72/.05));box-shadow:inset 0 1px 3px rgb(0 0 0/.1),inset 0 0 0 1px rgb(255 255 255/.55)}
+.seg-thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;--gr:999px}
+.seg.ready .seg-thumb{transition:transform .75s cubic-bezier(.34,1.35,.5,1),width .75s var(--ease)}
+.seg-btn{position:relative;z-index:1;border:0;background:none;padding:.55rem 1.05rem;font-size:.9rem;font-weight:500;color:var(--muted);border-radius:999px;transition:color .4s}
+.seg-btn[aria-pressed=true]{color:var(--ink)}
+@media(max-width:400px){.seg-btn{padding:.5rem .75rem;font-size:.84rem}}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+.shot{position:relative;aspect-ratio:1;border-radius:1.25rem;animation:pop .7s var(--ease) both;animation-delay:calc(var(--i)*50ms)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.shot-open{border:0;padding:0;width:100%;height:100%;background:none}
+.shot-bar{position:absolute;left:.65rem;right:.65rem;bottom:.65rem;z-index:3;display:flex;align-items:center;gap:.5rem;pointer-events:none}
+.shot-tag{min-width:0;padding:.3rem .8rem;font-size:.78rem;font-weight:500}
+.shot-tag span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr-slot{flex:none;margin-left:auto;pointer-events:auto}
+.contact{background:radial-gradient(60% 90% at 88% 8%,rgb(60 180 165/.5),transparent 65%),radial-gradient(55% 70% at 8% 95%,rgb(214 178 110/.3),transparent 65%),var(--teal);color:#fff}
+.contact h2{color:#fff}
+.contact .lede{margin-left:0;color:rgb(255 255 255/.8)}
+.contact-card{margin-top:2rem;max-width:34rem;padding:1.4rem 1.5rem 1.5rem;--gr:1.8rem}
+.contact-card .addr{color:rgb(255 255 255/.92);margin-bottom:1rem}
+.phones{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem}
+.site-footer{background:radial-gradient(45% 260% at 100% 50%,rgb(0 110 108/.55),transparent 70%),radial-gradient(35% 260% at 0% 50%,rgb(150 120 60/.25),transparent 70%),#000;color:rgb(255 255 255/.6);padding:1.6rem 0;font-size:.85rem}
+.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:80;background:rgb(0 0 0/.85);-webkit-backdrop-filter:blur(30px) saturate(150%);backdrop-filter:blur(30px) saturate(150%);display:flex;align-items:center;justify-content:center;animation:fade .35s var(--ease)}
+.lightbox[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.lightbox img{width:min(92vw,76svh,860px);height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:.8rem}
+.lb-fig{display:flex;flex-direction:column;align-items:center;gap:.9rem;margin:0}
+.lb-bar{display:flex;align-items:center;gap:.9rem;padding:.55rem 1.15rem;font-size:.9rem;font-weight:500}
+.lb-count{opacity:.8;font-variant-numeric:tabular-nums;padding-left:.9rem;border-left:1px solid rgb(255 255 255/.3)}
+.lb-pos{position:absolute}
+.p-x{top:1rem;right:1rem}.p-prev{left:.8rem}.p-next{right:.8rem}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+}
+
+/* ---------- WebGL glass hooks ---------- */
+.hero-gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.hero.gl-on .hero-bg,.hero.gl-on .veil{visibility:hidden}
+.site-header.gl-live{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent;box-shadow:none}
+.glass-btn.gl-live{box-shadow:none}
+.glass-btn.gl-live::before,.glass-btn.gl-live .glass-text::before,.glass-btn.gl-live .glass-text::after{display:none}
+.glass-btn.gl-live .glass-text{box-shadow:none}
+
+/* transparent header: text colour follows the section underneath */
+.site-header{transition:transform .5s var(--ease),color .4s}
+.site-header .brand,.site-header .desk-nav>a{text-shadow:0 0 14px rgb(0 0 0/.22)}
+.site-header.tone-light{color:#1d1d1f}
+.site-header.tone-light .brand,.site-header.tone-light .desk-nav>a{text-shadow:none}
+.site-header.tone-light .glass-btn{--fg:70 105 120;color:#173642}
+.site-header.tone-light .glass-btn::before{background:linear-gradient(180deg,rgb(255 255 255/.7),rgb(235 244 248/.5))}
+.site-header.tone-light .glass-btn .gl{text-shadow:none}
+
+/* spinning shiny light around the rim on hover */
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ringspin{to{--spin:360deg}}
+.glass-btn::after{transition:filter .5s,opacity .4s}
+.glass-btn:hover::after,.glass-btn:focus-visible::after{animation:ringspin 2.2s linear infinite;filter:drop-shadow(0 0 5px rgb(255 255 255/.8)) drop-shadow(0 0 12px rgb(255 255 255/.35))}
+.glass-btn.on-light:hover::after,.site-header.tone-light .glass-btn:hover::after{filter:drop-shadow(0 0 5px rgb(120 190 215/.7))}
+.glass-btn.gl-live::after{opacity:0}
+.glass-btn.gl-live:hover::after,.glass-btn.gl-live:focus-visible::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.glass-btn:hover::after{animation:none}}
+
+/* ---------- More liquid + more shine (every .glass-btn) ---------- */
+@property --hl{syntax:"<number>";inherits:true;initial-value:0}
+/* jelly: stretch, squash, settle */
+.glass-btn:hover{animation:jelly .95s var(--ease) both}
+.glass-btn:active:hover{animation:none;transform:scale(.95,.9)}
+@keyframes jelly{0%{transform:scale(1)}28%{transform:scale(1.1,.92)}58%{transform:scale(1.02,1.06)}80%{transform:scale(1.05,.99)}100%{transform:scale(1.045)}}
+/* one single spin of the rim light per hover, thicker and glowing */
+.glass-btn:hover{--bw:2px}
+.glass-btn:hover::after,.glass-btn:focus-visible::after{animation:ringspin 1.3s cubic-bezier(.35,.1,.2,1) 1;filter:drop-shadow(0 0 4px rgb(255 255 255/.95)) drop-shadow(0 0 14px rgb(255 255 255/.5))}
+/* glossy surface: light that follows the pointer */
+.glass-text{--hl:0;transition:--hl .45s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgb(255 255 255/calc(var(--hl)*.55)),transparent 50%)}
+.glass-btn:hover .glass-text{--hl:1}
+.glass-btn:hover .glass-text::before{background:linear-gradient(180deg,rgb(255 255 255/.5),rgb(255 255 255/0))}
+
+/* floating, rounded glass header: soft edges like the buttons */
+.site-header{inset:.7rem auto auto 50%;width:min(1120px,calc(100% - 1.4rem));translate:-50% 0;border-radius:2rem;border:0;
+  box-shadow:inset 1.5px 2px 3px rgb(255 255 255/.5),inset -1.5px -2px 3px rgb(255 255 255/.25),inset 0 0 16px rgb(255 255 255/.08),0 .5em 1.8em -.5em rgb(40 90 110/.2)}
+.site-header .wrap{width:100%;padding-inline:1.2rem}
+
+/* collection stream on phones / portrait screens */
+/* two lanes of square photos that glide in opposite directions as you scroll (left goes up, right goes down) */
+.lanes{display:none}
+@media(max-aspect-ratio:11/10){
+  .stream-pin{height:240vh;height:240svh}
+  .rail,.rail-name,.rail-meta,.stream-stage::after{display:none}
+  .lanes{position:absolute;inset:0;display:flex;justify-content:center;gap:.75rem;padding:0 .75rem;max-width:640px;margin:0 auto;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 15%,#000 66%,transparent 88%);mask-image:linear-gradient(to bottom,transparent 0,#000 15%,#000 66%,transparent 88%)}
+  .lane{flex:1;min-width:0;display:flex;flex-direction:column;gap:.75rem;will-change:transform}
+  .lane .card{width:100%;flex:none;aspect-ratio:1/1;border-radius:1.25rem}
+  .stream-caption{inset:auto 5rem 1.3rem .9rem;justify-content:flex-start;padding:0}
+  .cap-card{padding:.85rem 1.25rem 1rem;--gr:1.5rem}
+  .cap-card p:last-child{font-size:1.35rem}
+}
+
+/* ---------- Phone layouts: category row that slides with your scroll, tidy About + Gallery grids ---------- */
+@media(max-width:699px){
+  /* the row is moved by the page scroll (see script.js); touch it and it becomes a normal snapping swipe row */
+  .product-grid{display:flex;gap:.8rem;overflow-x:auto;scroll-behavior:auto;scroll-padding-inline:1.25rem;
+    width:100vw;margin-left:calc(50% - 50vw);padding:.4rem 1.25rem 1rem;box-sizing:border-box;scrollbar-width:none;overscroll-behavior-x:contain}
+  .product-grid.snap{scroll-snap-type:x mandatory}
+  .product-grid::-webkit-scrollbar{display:none}
+  .product-card{flex:0 0 78%;width:auto;scroll-snap-align:start}
+  .cat-dots{display:flex;justify-content:center;gap:.45rem;margin-top:.3rem}
+  .cat-dots span{width:.45rem;height:.45rem;border-radius:99px;background:rgb(60 40 30/.2);transition:width .5s var(--ease),background .4s}
+  .cat-dots .on{width:1.5rem;background:#b88a3e}
+  /* About: one big square with two small squares stacked beside it */
+  .about-photos{grid-template-columns:2fr 1fr;margin-top:2rem}
+  .about-photos div:first-child{grid-row:1/3;aspect-ratio:auto}
+  .about-photos div:only-child{grid-column:1/-1;aspect-ratio:1/1}
+  .about-photos .tag{left:.6rem;bottom:.6rem;font-size:.78rem;padding:.3rem .8rem}
+  /* Gallery: squares, two across; a lone last photo stays square and centred */
+  .gallery-grid{margin-top:2rem}
+  .shot:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - .45rem)}
+  .shot-bar{left:.5rem;right:.5rem;bottom:.5rem}
+}
+.cat-dots{display:none}
+
+/* ---------- Floating WhatsApp + back-to-top ---------- */
+.float-actions{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.glass-btn.fab .gl{width:3.5rem;height:3.5rem}
+.glass-btn.fab .gl svg{width:1.7rem;height:1.7rem}
+.totop-wrap{opacity:0;visibility:hidden;transform:translateY(10px) scale(.8);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility .4s}
+.totop-wrap.show{opacity:1;visibility:visible;transform:none}
+/* over light sections the glass switches to the dark-on-light look, like the header */
+.float-actions.tone-light .glass-btn{--fg:70 105 120;color:#173642;box-shadow:0 .5em 1.4em -.5em rgb(40 90 110/.3),inset 0 0 0 1px rgb(255 255 255/.5)}
+.float-actions.tone-light .glass-btn::before{background:linear-gradient(180deg,rgb(255 255 255/.7),rgb(235 244 248/.5))}
+.float-actions.tone-light .glass-btn .gl{text-shadow:none}
+.float-actions.tone-light .glass-btn .glass-text{box-shadow:inset 1.5px 2px 3px rgb(255 255 255/.95),inset -1.5px -2px 3px rgb(160 195 210/.35)}
+.float-actions.tone-light .glass-btn:hover::after{filter:drop-shadow(0 0 5px rgb(120 190 215/.7))}
+/* WhatsApp: a green tint inside the same glass */
+.float-actions .glass-btn.fab-wa::before{background:linear-gradient(180deg,rgb(130 240 170/.5),rgb(37 211 102/.3))}
+.float-actions .fab-wa{color:#fff}
+.float-actions.tone-light .fab-wa{color:#0a4d27}
+
+/* ---------- Mobile menu: floating glass sheet (sits outside the header so it can blur the page) ---------- */
+.mobile-nav{position:fixed;z-index:49;top:calc(.7rem + var(--h) + .6rem);left:50%;translate:-50% 0;width:min(1120px,calc(100% - 1.4rem));display:flex;flex-direction:column;gap:.15rem;padding:.6rem;--gr:1.8rem}
+.mobile-nav:not([hidden]){animation:sheetIn .55s var(--ease) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(-10px) scale(.96)}}
+.mobile-nav a{display:block;text-decoration:none;color:#fff;font-size:1.25rem;font-weight:600;letter-spacing:-.02em;padding:.85rem 1.05rem;border-radius:1.2rem;transition:background .3s}
+.mobile-nav a:hover,.mobile-nav a:active{background:rgb(255 255 255/.16)}
+
+/* ---------- Hover for glass panels: same jelly, spinning rim light and pointer-following gloss as the buttons ----------
+   Parent hover counts too, so hovering a product card / photo / gallery tile lights up the glass on it. */
+@keyframes gjelly{0%{transform:scale(1)}28%{transform:scale(1.05,.95)}58%{transform:scale(1.01,1.03)}80%{transform:scale(1.035,.99)}100%{transform:scale(1.03)}}
+:is(.glass:hover,.product-card:hover .glass,.about-photos div:hover .tag,.shot:hover .shot-tag){--bw:2px;--hl:1}
+:is(.glass:hover,.product-card:hover .glass,.about-photos div:hover .tag,.shot:hover .shot-tag):not(.big){transform:scale(1.03);animation:gjelly .95s var(--ease) both}
+:is(.glass:hover,.product-card:hover .glass,.about-photos div:hover .tag,.shot:hover .shot-tag)::after{animation:ringspin 1.3s cubic-bezier(.35,.1,.2,1) 1;filter:drop-shadow(0 0 4px rgb(255 255 255/.95)) drop-shadow(0 0 14px rgb(255 255 255/.5))}
+:is(.glass.on-light:hover)::after{filter:drop-shadow(0 0 5px rgb(120 190 215/.7))}
+.glass::after{transition:filter .5s}
+@media(prefers-reduced-motion:reduce){:is(.glass:hover,.product-card:hover .glass)::after{animation:none}}
+
+/* ---------- Header tools (language + menu) ---------- */
+.hdr-tools{display:flex;align-items:center;gap:.5rem}
+
+/* ---------- Bengali ---------- */
+html[lang=bn] body{font-family:"Hind Siliguri",Outfit,system-ui,sans-serif}
+html[lang=bn] :is(h1,h2,h3,.cap-card p,.mobile-nav a){letter-spacing:0}
+html[lang=bn] :is(h1,h2,h3){line-height:1.25}
+html[lang=bn] h1{font-size:clamp(2.6rem,8.5vw,5.5rem)}
+html[lang=bn] :is(p,li,.lede){line-height:1.6}
+
+/* ---------- Product card 3D tilt: panel floats, photo drifts the other way ---------- */
+.product-card .ph img{translate:calc(var(--px,0)*-6px) calc(var(--py,0)*-6px);transition:transform 1.2s var(--ease),translate .35s ease-out}
+.product-card .body{translate:calc(var(--px,0)*8px) calc(var(--py,0)*8px - 3px);transition:--hl .45s,transform .7s var(--ease),translate .35s ease-out}
+
+/* ---------- Image viewer swipe ---------- */
+.lb-fig{transition:translate .35s var(--ease)}
+
+/* ---------- Lite mode (only very slow phones): flat translucent glass, no blur, no WebGL ---------- */
+.lite .glass::before,.lite .glass-btn::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lite .glass{--gloss:none}
+.lite .glass::before{background:linear-gradient(180deg,rgb(255 255 255/.3),rgb(255 255 255/.12))}
+.lite .glass.smoke::before{background:rgb(12 30 34/.92)}
+.lite .glass.on-light::before{background:rgb(255 255 255/.85)}
+.lite .glass-btn::before{background:rgb(255 255 255/.22)}
+.lite .glass-btn.on-light::before,.lite .site-header.tone-light .glass-btn::before,.lite .float-actions.tone-light .glass-btn::before{background:rgb(255 255 255/.85)}
+.lite .site-header{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(22 24 26/.62)}
+.lite .site-header.tone-light{background:rgb(255 255 255/.85)}
+.lite .lightbox{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.94)}
+.lite .site-loader{animation:none}
+
+@media(max-aspect-ratio:11/10) and (max-width:380px){.cap-card p:last-child{font-size:1.12rem}}
+
+/* ---------- 3D button inside the image viewer ---------- */
+.lb-3d-wrap{margin-left:.1rem}
+.lb-3d-wrap .glass-btn[data-empty=true]{opacity:.55}
+
+/* ---------- Map box ---------- */
+.mapbox{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:1rem;background:rgb(0 0 0/.72);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);animation:fade .35s var(--ease)}
+.mapbox[hidden]{display:none}
+.map-card{--gr:1.8rem;width:min(960px,100%);padding:.9rem;display:flex;flex-direction:column;gap:.8rem;background:rgb(10 30 34/.55)}
+.map-card::before{background:linear-gradient(180deg,rgb(255 255 255/.14),rgb(255 255 255/.03))!important}
+.map-head{display:flex;align-items:center;gap:.6rem;padding:.2rem .3rem 0 .6rem}
+.map-titles{flex:1;min-width:0}
+.map-titles h3{font-size:1.25rem;letter-spacing:-.02em}
+.map-titles p{font-size:.85rem;color:rgb(255 255 255/.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-frame{position:relative;height:min(64svh,560px);border-radius:1.2rem;overflow:hidden;background:#dfe6e4}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:560px){.map-head .glass-wrap:nth-of-type(1){display:none}.map-frame{height:68svh}}
+
+/* ---------- Phone footer: copyright first, social icons underneath, clear of the floating WhatsApp / back-to-top buttons ---------- */
+@media(max-width:699px){
+  .site-footer{padding:1.6rem 0 1.8rem}
+  .footer-row{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1rem}
+  .footer-row p{max-width:calc(100% - 4.5rem)}
+  .footer-row .row{flex-wrap:nowrap}
+}
